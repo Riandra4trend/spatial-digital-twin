@@ -1,0 +1,142 @@
+# Spatial Digital Twin — single-host deployment.
+#
+#   cp .env.example .env          # then set the secrets
+#   docker compose up -d --build  # API + web app, CPU worker, PostgreSQL, SeaweedFS (S3)
+#   docker compose --profile gpu up -d   # + GPU worker (NVIDIA Container Toolkit)
+#   docker compose --profile tls up -d   # + Caddy with automatic HTTPS for $SDT_DOMAIN
+#
+# See docs/DEPLOYMENT.md for sizing, backups and the Indonesian-region setup.
+name: sdt
+
+x-backend-env: &backend-env
+  SDT_ENV: prod
+  SDT_SECRET_KEY: ${SDT_SECRET_KEY:?set SDT_SECRET_KEY in .env (openssl rand -hex 32)}
+  SDT_DATABASE_URL: postgresql+psycopg://sdt:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/sdt
+  SDT_STORAGE_BACKEND: s3
+  SDT_S3_ENDPOINT_URL: http://seaweedfs:8333
+  SDT_S3_BUCKET: ${SDT_S3_BUCKET:-sdt}
+  SDT_S3_ACCESS_KEY: ${SDT_S3_ACCESS_KEY:?set SDT_S3_ACCESS_KEY in .env}
+  SDT_S3_SECRET_KEY: ${SDT_S3_SECRET_KEY:?set SDT_S3_SECRET_KEY in .env}
+  SDT_S3_REGION: ${SDT_S3_REGION:-ap-southeast-3}
+  SDT_PUBLIC_BASE_URL: ${SDT_PUBLIC_BASE_URL:-http://localhost:8000}
+  SDT_FRONTEND_BASE_URL: ${SDT_PUBLIC_BASE_URL:-http://localhost:8000}
+  SDT_CORS_ORIGINS: '["${SDT_PUBLIC_BASE_URL:-http://localhost:8000}"]'
+  SDT_BOOTSTRAP_ADMIN_EMAIL: ${SDT_BOOTSTRAP_ADMIN_EMAIL:-}
+  SDT_BOOTSTRAP_ADMIN_PASSWORD: ${SDT_BOOTSTRAP_ADMIN_PASSWORD:-}
+  SDT_EMBEDDED_WORKER: "false"
+  SDT_JOB_BACKEND: db
+  SDT_GEMINI_API_KEY: ${SDT_GEMINI_API_KEY:-}
+  SDT_GEMINI_TIER: ${SDT_GEMINI_TIER:-paid}
+  SDT_HOSTING_REGION: ${SDT_HOSTING_REGION:-asia-southeast2}
+  SDT_PRD1_API_URL: ${SDT_PRD1_API_URL:-}
+  SDT_PRD1_API_KEY: ${SDT_PRD1_API_KEY:-}
+  SDT_DECOR_API_URL: ${SDT_DECOR_API_URL:-}
+  SDT_DECOR_API_KEY: ${SDT_DECOR_API_KEY:-}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sdt
+      POSTGRES_USER: sdt
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sdt -d sdt"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  seaweedfs:
+    # S3-compatible object storage (Apache-2.0). Pin a tested version for production.
+    image: chrislusf/seaweedfs:latest
+    restart: unless-stopped
+    environment:
+      S3_ACCESS_KEY: ${SDT_S3_ACCESS_KEY:?set SDT_S3_ACCESS_KEY in .env}
+      S3_SECRET_KEY: ${SDT_S3_SECRET_KEY:?set SDT_S3_SECRET_KEY in .env}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        printf '{"identities":[{"name":"sdt","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","List","Tagging","Write"]}]}' "$$S3_ACCESS_KEY" "$$S3_SECRET_KEY" > /tmp/s3.json
+        exec weed server -dir=/data -ip.bind=0.0.0.0 -master.volumeSizeLimitMB=4096 -volume.max=0 -s3 -s3.port=8333 -s3.config=/tmp/s3.json
+    volumes:
+      - s3data:/data
+
+  api:
+    build: { context: ., dockerfile: Dockerfile }
+    image: sdt-api:latest
+    restart: unless-stopped
+    environment: *backend-env
+    depends_on:
+      postgres: { condition: service_healthy }
+      seaweedfs: { condition: service_started }
+    ports:
+      - "${SDT_HTTP_PORT:-8000}:8000"
+    volumes:
+      # Upload staging (resumable chunks) lives here until /complete moves the files to S3.
+      - apidata:/data
+
+  worker:
+    image: sdt-api:latest
+    restart: unless-stopped
+    # Without the gpu profile this worker also runs scan reconstruction (LiDAR / stereo / COLMAP fallbacks on CPU).
+    # With a GPU worker, set SDT_CPU_WORKER_RESOURCES=cpu so heavy jobs go to the GPU.
+    command: ["python", "-m", "app.jobs.worker", "--resources", "${SDT_CPU_WORKER_RESOURCES:-cpu,gpu}"]
+    environment: *backend-env
+    depends_on:
+      api: { condition: service_healthy }
+    volumes:
+      - workdata:/data
+    deploy:
+      replicas: ${SDT_CPU_WORKERS:-1}
+
+  worker-gpu:
+    profiles: ["gpu"]
+    build: { context: ., dockerfile: Dockerfile.gpu }
+    image: sdt-gpu-worker:latest
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+      SDT_TORCH_DEVICE: cuda
+    depends_on:
+      api: { condition: service_healthy }
+    volumes:
+      - gpudata:/data
+      - models:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  caddy:
+    profiles: ["tls"]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SDT_DOMAIN: ${SDT_DOMAIN:?set SDT_DOMAIN in .env for the tls profile}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  s3data:
+  apidata:
+  workdata:
+  gpudata:
+  models:
+  caddy_data:
+  caddy_config:

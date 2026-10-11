@@ -1,0 +1,74 @@
+/* Tooltip (F4): rendered into <body> by editor/Tooltip.tsx, so it is never clipped by scrolling toolbars. */
+
+.tip-anchor {
+  display: inline-flex;
+  min-width: 0;
+}
+
+.tip {
+  position: fixed;
+  z-index: 130;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 7px 11px 8px;
+  border-radius: 11px;
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: var(--shadow-md);
+  font-size: var(--fs-sm);
+  line-height: 1.38;
+  pointer-events: none;
+  animation: tip-in var(--t-fast) var(--ease-out);
+}
+
+.tip[data-placement="above"] {
+  animation-name: tip-in-above;
+}
+
+.tip-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.tip-title kbd {
+  min-width: 1.7em;
+  border-color: color-mix(in srgb, var(--bg) 40%, transparent);
+  background: color-mix(in srgb, var(--bg) 16%, transparent);
+  color: var(--bg);
+  font-size: 10.5px;
+}
+
+.tip-title > span {
+  margin-right: 12px;
+}
+
+.tip-title > span:last-child {
+  margin-right: 0;
+}
+
+.tip-title > kbd:first-of-type {
+  margin-left: auto;
+}
+
+.tip-hint {
+  color: color-mix(in srgb, var(--bg) 80%, transparent);
+  font-weight: 500;
+}
+
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes tip-in-above {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}

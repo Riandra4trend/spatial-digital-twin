@@ -1,0 +1,360 @@
+/* Editor side panels (F4): issues, metrics, history, review. Imported by editor/Panels.tsx, so the panels look
+ * the same wherever they are used (the editor and the shared page). Classes ed-. */
+
+/* Toggle switch on a real checkbox (role="switch"). */
+input[type="checkbox"].ed-toggle {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  cursor: pointer;
+  transition: background-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+input[type="checkbox"].ed-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(31, 19, 14, 0.3);
+  transition: transform var(--t-med) var(--ease-spring);
+}
+
+input[type="checkbox"].ed-toggle:checked {
+  background: var(--grad-holo);
+  box-shadow: none;
+}
+
+input[type="checkbox"].ed-toggle:checked::after {
+  transform: translateX(12px);
+}
+
+input[type="checkbox"].ed-toggle:disabled {
+  opacity: 0.5;
+}
+
+.ed-issue-list,
+.ed-issue-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-issue-list {
+  gap: 12px;
+}
+
+.ed-issue-list > p {
+  margin: -4px 0 0;
+}
+
+.ed-issue-group {
+  gap: 6px;
+}
+
+.viol.ed-viol {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+
+.viol.ed-viol .lucide {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  color: var(--err-text);
+}
+
+.viol.ed-viol.warning .lucide {
+  color: var(--warn-text);
+}
+
+.viol.ed-viol.info .lucide {
+  color: var(--holo-text);
+}
+
+.viol.ed-viol:focus-visible {
+  outline: 2px solid var(--holo);
+  outline-offset: 1px;
+}
+
+.ed-allclear {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 8px;
+  text-align: center;
+}
+
+.ed-allclear b {
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.ed-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ed-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.ed-stats .stat {
+  padding: 12px 14px;
+}
+
+.ed-stats .stat-value {
+  font-size: 24px;
+}
+
+.ed-msec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ed-msec .panel-title .lucide,
+.ed-comments .panel-title .lucide,
+.ed-sec .panel-title .lucide {
+  width: 15px;
+  height: 15px;
+}
+
+.ed-msec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ed-mini-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.ed-mlist {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ed-mlist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.ed-mlist li:last-child {
+  border-bottom: 0;
+}
+
+.ed-mlist .num {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ed-count {
+  min-height: 26px;
+}
+
+.ed-count b {
+  margin-left: 2px;
+  color: var(--text);
+}
+
+.ed-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ed-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ed-timeline li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 0 16px 24px;
+}
+
+.ed-timeline li::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.ed-timeline li:last-child::before {
+  display: none;
+}
+
+.ed-tl-dot {
+  position: absolute;
+  top: 4px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface-solid);
+}
+
+.ed-timeline li.current .ed-tl-dot {
+  border-color: transparent;
+  background: var(--grad-holo);
+  box-shadow: 0 0 0 3px var(--holo-soft);
+}
+
+.ed-tl-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ed-collab,
+.ed-collab-head,
+.ed-comments,
+.ed-decide {
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-collab {
+  gap: 16px;
+}
+
+.ed-collab-head {
+  gap: 10px;
+}
+
+.ed-votes {
+  display: flex;
+  gap: 6px;
+}
+
+.ed-decide {
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.ed-decide input {
+  min-height: 34px;
+  font-size: 13px;
+}
+
+.ed-decide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ed-decisions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ed-decisions li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ed-comments {
+  gap: 12px;
+}
+
+.ed-comment {
+  display: flex;
+  gap: 10px;
+}
+
+.ed-comment .avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 10.5px;
+}
+
+.ed-comment p {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.ed-comment.resolved {
+  opacity: 0.62;
+}
+
+.ed-comment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.ed-resolve {
+  min-height: 26px;
+  margin: 2px 0 0 -10px;
+}
+
+.ed-composer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.ed-composer textarea {
+  width: 100%;
+  min-height: 72px;
+}

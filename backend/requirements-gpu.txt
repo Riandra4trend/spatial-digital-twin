@@ -1,0 +1,19 @@
+# GPU worker extras (CUDA 12.x). Install torch for your CUDA version first, e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# then: pip install -r requirements-gpu.txt
+# Everything below is optional; the pipeline detects what is importable (GET /api/v1/ready → capabilities)
+# and falls back to LiDAR depth / stereo / COLMAP and the CPU point-splat preview.
+-r requirements.txt
+
+# Gaussian splat training (Apache-2.0)
+gsplat>=1.5
+
+# People masking (RF-DETR-Seg, Apache-2.0)
+rfdetr>=1.3
+
+# Feed-forward metric reconstruction (MapAnything code Apache-2.0; only the Apache checkpoint
+# facebook/map-anything-apache is allowed unless SDT_ALLOW_NONCOMMERCIAL_MODELS=true outside prod)
+map-anything @ git+https://github.com/facebookresearch/map-anything.git
+
+# Monocular depth for CCTV auto-calibration (Depth Anything 3; use an Apache-2.0 licensed checkpoint)
+depth-anything-3 @ git+https://github.com/ByteDance-Seed/Depth-Anything-3.git

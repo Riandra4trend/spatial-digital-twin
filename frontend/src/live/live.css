@@ -1,0 +1,625 @@
+/* Live & replay page (src/pages/LivePage.tsx, src/live/*). */
+
+.live-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+/* The plan is the hero: tall on desktop, still generous on phones. */
+.live-plan {
+  height: clamp(420px, calc(100vh - 360px), 760px);
+  height: clamp(420px, calc(100dvh - 360px), 760px);
+}
+
+@media (max-width: 1000px) {
+  .live-plan {
+    height: clamp(340px, 62vh, 620px);
+    height: clamp(340px, 62dvh, 620px);
+  }
+}
+
+@media (max-width: 760px) {
+  /* phones: about square, so a wide plan is not lost in empty space */
+  .live-plan {
+    height: clamp(320px, 100vw, 560px);
+  }
+}
+
+/* rail sections are narrow: keep the title and its action on one line */
+.live-rail .section-head > div:first-child {
+  flex-basis: 140px;
+}
+
+/* ---------- HUD toggles (glass pills with a pressed state) ---------- */
+.hud-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.hud-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 70%, transparent);
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  cursor: pointer;
+  backdrop-filter: blur(10px) saturate(1.3);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-med) var(--ease-spring);
+}
+
+.hud-toggle .lucide {
+  width: 15px;
+  height: 15px;
+}
+
+.hud-toggle:hover {
+  color: var(--text);
+}
+
+.hud-toggle:active {
+  transform: scale(0.96);
+}
+
+.hud-toggle[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--holo) 45%, transparent);
+  background: var(--holo-soft);
+  color: var(--holo-text);
+}
+
+@media (pointer: coarse) {
+  .hud-toggle {
+    min-height: 38px;
+  }
+}
+
+.viz .badge .lucide {
+  width: 14px;
+  height: 14px;
+}
+
+/* A friendly note floating over a viz card (no data for the period, …). */
+.viz-note {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 32px);
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-md);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transform: translateX(-50%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.viz-note .lucide {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--accent-text);
+}
+
+/* ---------- Right rail ---------- */
+.live-rail {
+  min-width: 0;
+}
+
+.live-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.live-stats > .stat:first-child {
+  grid-column: 1 / -1;
+}
+
+.live-stats .stat-value {
+  font-size: 26px;
+}
+
+@media (max-width: 1000px) {
+  .live-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .live-stats > .stat:first-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .live-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .live-stats > .stat:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.live-legend {
+  padding: 0 4px;
+}
+
+.live-calm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ok-text);
+  font-weight: 600;
+}
+
+.live-calm .lucide {
+  width: 18px;
+  height: 18px;
+}
+
+.live-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.live-alert {
+  --a: var(--viz-warning);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--a) 30%, var(--border));
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--a) 9%, var(--surface-solid));
+  animation: rise-in var(--t-slow) var(--ease-out);
+}
+
+.live-alert.critical {
+  --a: var(--viz-danger);
+}
+
+.live-alert.info {
+  --a: var(--viz-info);
+}
+
+.live-alert > .lucide {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--a);
+}
+
+.live-alert-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.live-alert-text b {
+  font-size: var(--fs-md);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+/* Camera strip */
+.live-cams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 1000px) and (min-width: 561px) {
+  .live-cams {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.live-cam {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.live-cam:hover {
+  text-decoration: none;
+}
+
+.live-cam-media {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+  transition: transform var(--t-med) var(--ease-spring), box-shadow var(--t-med) var(--ease-out);
+}
+
+/* small thumbnails: a compact version of the camera art */
+.live-cam-media .cam-art {
+  padding: 8px;
+}
+
+.live-cam-media .cam-art-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+
+.live-cam-media .cam-art-icon .lucide {
+  width: 18px;
+  height: 18px;
+}
+
+.live-cam-media .cam-art-label {
+  display: none;
+}
+
+.live-cam:hover .live-cam-media {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.live-cam:focus-visible {
+  outline: none;
+}
+
+.live-cam:focus-visible .live-cam-media {
+  box-shadow: var(--ring);
+  border-color: var(--holo);
+}
+
+.live-cam-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  font-weight: 620;
+}
+
+.live-cam-people {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  color: var(--accent-text);
+  font-size: var(--fs-xs);
+}
+
+.live-cam-people .lucide {
+  width: 12px;
+  height: 12px;
+}
+
+.live-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.live-dot.live {
+  background: var(--ok);
+  animation: live-pulse 1.8s ease-out infinite;
+  color: var(--ok);
+}
+
+.live-dot.connecting {
+  background: var(--holo);
+}
+
+.live-dot.error {
+  background: var(--err);
+}
+
+.live-dot.waiting_device,
+.live-dot.needs_video {
+  background: var(--warn);
+}
+
+.live-nocams .empty-state {
+  padding: 12px 4px;
+}
+
+.live-camlink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.live-camlink > .lucide {
+  margin-left: auto;
+  color: var(--text-3);
+}
+
+.live-camlink-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--grad-holo);
+  color: #FFFFFF;
+  box-shadow: var(--glow-holo);
+}
+
+.live-camlink-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.live-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0 4px;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.live-privacy .lucide {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  color: var(--ok-text);
+}
+
+/* ---------- Period controls ---------- */
+.live-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 18px;
+}
+
+.live-controls > .btn {
+  flex: none;
+}
+
+.period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  min-width: 0;
+}
+
+.period-label {
+  flex-basis: 100%;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.period-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.period-fields .field {
+  flex: 1 1 190px;
+}
+
+.period-fields .field > span {
+  font-size: var(--fs-sm);
+}
+
+.period-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+.period-chip {
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 620;
+  transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
+}
+
+.period-chip:hover {
+  border-color: var(--holo);
+  color: var(--holo-text);
+}
+
+@media (max-width: 560px) {
+  .live-controls > .btn {
+    flex: 1 1 100%;
+  }
+
+  .period-fields .field {
+    flex-basis: 100%;
+  }
+}
+
+.compare-controls .period {
+  flex: 1 1 360px;
+}
+
+/* ---------- Replay ---------- */
+.replay-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.replay-range {
+  flex: 1 1 260px;
+  min-width: 160px;
+}
+
+/* ---------- Heat & routes ---------- */
+.heat-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 70%, transparent);
+  border-radius: var(--r-pill);
+  background: var(--glass-strong);
+  color: var(--text-2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.heat-legend .small {
+  font-weight: 620;
+}
+
+.heat-ramp {
+  width: 96px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, rgba(255, 226, 154, 0) 0%, var(--heat-1) 25%, var(--heat-2) 50%, var(--heat-3) 75%, var(--heat-4) 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border-strong) 60%, transparent);
+}
+
+/* the scale bar sits bottom-left: lift the heat legend above it */
+.live-plan .hud-bl {
+  bottom: 40px;
+}
+
+.route-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: route;
+}
+
+.route-list li {
+  position: relative;
+  padding-left: 30px;
+  counter-increment: route;
+}
+
+.route-list li::before {
+  content: counter(route);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--holo-soft);
+  color: var(--holo-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.route-name {
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+
+.route-bar {
+  height: 6px;
+  margin: 6px 0 4px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+}
+
+.route-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--grad-holo);
+}
+
+.route-meta {
+  display: flex;
+  gap: 6px;
+}
+
+.inline-icon {
+  width: 15px;
+  height: 15px;
+  margin-right: 6px;
+  vertical-align: -3px;
+}
+
+/* ---------- Compare periods ---------- */
+.compare-heat {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.compare-plan {
+  height: clamp(300px, 46vh, 520px);
+}
+
+@media (max-width: 760px) {
+  .compare-heat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compare-plan {
+    height: 320px;
+  }
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  color: var(--text-2);
+}
+
+.delta .lucide {
+  width: 15px;
+  height: 15px;
+}
+
+.delta.up {
+  color: var(--accent-text);
+}
+
+.delta.down {
+  color: var(--holo-text);
+}

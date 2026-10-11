@@ -1,0 +1,389 @@
+/* Review page (F4): sticky 3D viewer beside the review cards; one column below 1000 px. All classes rv-. */
+
+.rv-sub {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rv-quality ul {
+  margin: 6px 0 0;
+  padding-left: 26px;
+}
+
+.rv-quality li + li {
+  margin-top: 2px;
+}
+
+.rv-split {
+  align-items: start;
+}
+
+.rv-viewer {
+  position: sticky;
+  top: calc(var(--topbar-h) + 16px);
+  height: min(72vh, 760px);
+  min-height: 380px;
+}
+
+.rv-viewer .viewer-wrap {
+  min-height: 0;
+}
+
+.rv-layer {
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+}
+
+.rv-layer:not(.holo) {
+  opacity: 0.85;
+}
+
+.rv-selchip {
+  gap: 6px;
+  max-width: 100%;
+  padding-right: 4px;
+}
+
+.rv-selchip button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.rv-selchip button .lucide {
+  width: 13px;
+  height: 13px;
+}
+
+.rv-hint {
+  font-weight: 560;
+}
+
+.rv-side {
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ---------- Selected item ---------- */
+.rv-item-card {
+  border-color: color-mix(in srgb, var(--holo) 40%, var(--border));
+  box-shadow: var(--hi), var(--shadow-md), 0 0 0 3px var(--holo-soft);
+  animation: rv-pop var(--t-slow) var(--ease-spring);
+}
+
+@keyframes rv-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+.rv-crop {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--plan-bg);
+}
+
+.rv-crop-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 84px;
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+}
+
+.rv-suggest {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.rv-suggest .lucide {
+  width: 15px;
+  height: 15px;
+  color: var(--holo-text);
+}
+
+.rv-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rv-grid2,
+.rv-grid3 {
+  display: grid;
+  gap: 8px 10px;
+}
+
+.rv-grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rv-grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rv-fields .field select,
+.rv-fields .field input {
+  min-height: 34px;
+  font-size: 13px;
+}
+
+/* ---------- Dimensions ---------- */
+.rv-room {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-solid);
+}
+
+.rv-room.check {
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--border));
+}
+
+.rv-room-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rv-room-head .chip {
+  min-height: 24px;
+}
+
+.rv-dims {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 8px;
+}
+
+.rv-dims span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rv-dims small {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+}
+
+.rv-dims b {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rv-openings .chip {
+  min-height: 26px;
+}
+
+.rv-scale,
+.rv-doors {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.rv-scale p,
+.rv-doors p {
+  margin: 0;
+}
+
+.rv-scale .panel-title .lucide,
+.rv-doors .panel-title .lucide {
+  width: 15px;
+  height: 15px;
+}
+
+.rv-scale-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.rv-scale-row .field {
+  flex: 0 1 150px;
+}
+
+.rv-scale-row .field input {
+  min-height: 34px;
+}
+
+.rv-door {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rv-door:last-of-type {
+  border-bottom: 0;
+}
+
+.rv-inline {
+  width: 13px;
+  height: 13px;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+
+/* ---------- Detected items list ---------- */
+.rv-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.rv-item:hover {
+  background: var(--surface-2);
+}
+
+.rv-item.sel {
+  border-color: color-mix(in srgb, var(--holo) 50%, transparent);
+  background: var(--holo-soft);
+}
+
+.rv-item.rejected .rv-item-name {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+
+.rv-item:focus-visible {
+  outline: 2px solid var(--holo);
+  outline-offset: -2px;
+}
+
+.rv-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-3);
+  box-shadow: 0 0 0 3px var(--surface-3);
+}
+
+.rv-dot.confirmed,
+.rv-dot.corrected {
+  background: var(--ok);
+  box-shadow: 0 0 0 3px var(--ok-soft);
+}
+
+.rv-dot.rejected {
+  background: var(--err);
+  box-shadow: 0 0 0 3px var(--err-soft);
+}
+
+.rv-item-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.rv-item-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 620;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rv-verify {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--warn-text);
+}
+
+.rv-item-dims {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+@media (max-width: 1000px) {
+  .rv-viewer {
+    position: relative;
+    top: auto;
+    height: min(56vh, 520px);
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* landscape-ish on phones, so the whole room fits the 3D framing (a tall pane crops it sideways) */
+  .rv-viewer {
+    height: clamp(280px, 82vw, 440px);
+    min-height: 0;
+  }
+
+  .rv-grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .rv-dims {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rv-dims span:first-child {
+    grid-column: 1 / -1;
+  }
+}

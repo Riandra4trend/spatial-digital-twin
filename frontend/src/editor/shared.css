@@ -1,0 +1,311 @@
+/* Shared page (F4): a client opening a share link. Branded mini header, viewer first on phones. Classes sh-. */
+
+.sh-app {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.sh-top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  flex: none;
+  height: 60px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  background: var(--topbar-bg);
+  backdrop-filter: saturate(1.4) blur(18px);
+  -webkit-backdrop-filter: saturate(1.4) blur(18px);
+}
+
+.sh-top-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.sh-brand {
+  display: inline-flex;
+  flex: none;
+}
+
+.sh-divider {
+  flex: none;
+  width: 1px;
+  height: 26px;
+  background: var(--border-strong);
+}
+
+.sh-space {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.sh-space b {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sh-space span {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.sh-shared {
+  flex: none;
+}
+
+.sh-top .spacer {
+  flex: 1;
+}
+
+/* ---------- Body ---------- */
+.sh-page {
+  flex: 1;
+}
+
+.sh-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.sh-bar select {
+  max-width: 100%;
+}
+
+.sh-expiry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 560;
+}
+
+.sh-expiry .lucide {
+  width: 15px;
+  height: 15px;
+}
+
+.sh-split {
+  align-items: start;
+}
+
+.sh-viewer {
+  position: sticky;
+  top: 76px;
+  height: min(72vh, 760px);
+  min-height: 380px;
+}
+
+.sh-viewer .viewer-wrap {
+  min-height: 0;
+}
+
+.sh-pinchip {
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.sh-pinchip button,
+.sh-chip-x {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--holo) 16%, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+
+.sh-pinchip button .lucide,
+.sh-chip-x .lucide {
+  width: 13px;
+  height: 13px;
+}
+
+.sh-side {
+  min-width: 0;
+}
+
+.sh-side .section h2 .lucide {
+  width: 18px;
+  height: 18px;
+  color: var(--text-2);
+}
+
+.sh-comments {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sh-comments li {
+  display: flex;
+  gap: 10px;
+}
+
+.sh-comments li.resolved {
+  opacity: 0.6;
+}
+
+.sh-comments .avatar {
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+}
+
+.sh-comments p {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.sh-comment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.sh-onplan {
+  min-height: 22px;
+  padding: 1px 8px;
+  font: inherit;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.sh-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.sh-comments + .sh-composer {
+  margin-top: 4px;
+}
+
+.sh-composer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sh-composer-row .chip {
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.sh-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  margin-top: 8px;
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+/* ---------- Error ---------- */
+.sh-error {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.sh-error-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(460px, 100%);
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.sh-error-card h1 {
+  margin: 6px 0 0;
+  font-size: var(--fs-2xl);
+}
+
+.sh-error-card p {
+  max-width: 36ch;
+  margin: 0 0 6px;
+}
+
+@media (max-width: 1000px) {
+  .sh-viewer {
+    position: relative;
+    top: auto;
+    height: min(58vh, 560px);
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sh-top-inner {
+    gap: 10px;
+  }
+
+  .sh-top .logo-word {
+    display: none;
+  }
+
+  .sh-shared > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .sh-shared {
+    width: 32px;
+    min-height: 32px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sh-expiry {
+    width: 100%;
+  }
+
+  .sh-bar .tabs {
+    max-width: 100%;
+  }
+
+  /* landscape-ish on phones, so the whole room fits the 3D framing */
+  .sh-viewer {
+    height: clamp(280px, 80vw, 440px);
+    min-height: 0;
+  }
+}

@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest>=8.4
+trimesh>=4.6  # glTF round-trip checks in tests/test_export_gltf.py

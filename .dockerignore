@@ -1,0 +1,12 @@
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.dart_tool
+**/*.pyc
+**/*.log
+.env
+.git
+backend/data
+frontend/dist
+capture_app

@@ -1,0 +1,275 @@
+/* Compare page (F4): view controls + colour key, linked views, the metrics table with best values. Classes cmp-. */
+
+.cmp-names {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0;
+}
+
+.cmp-names i {
+  margin: 0 8px;
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  font-style: normal;
+  font-weight: 650;
+}
+
+.cmp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.cmp-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cmp-pick select {
+  min-height: 36px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  font-size: 13.5px;
+}
+
+.cmp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.cmp-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  padding: 3px 11px 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--c) 30%, var(--border));
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--c) 9%, var(--surface-solid));
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 620;
+  white-space: nowrap;
+}
+
+.cmp-key::before,
+.cmp-diffchip::before,
+.cmp-ghostchip::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent);
+}
+
+.cmp-diffchip,
+.cmp-ghostchip {
+  gap: 7px;
+}
+
+/* ---------- Views ---------- */
+.cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: 12px;
+  height: min(58vh, 640px);
+  min-height: 340px;
+}
+
+.cmp-view {
+  height: 100%;
+  min-height: 0;
+}
+
+.cmp-view .viewer-wrap,
+.cmp-stage .viewer-wrap {
+  min-height: 0;
+}
+
+.cmp-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  text-overflow: ellipsis;
+}
+
+.cmp-name:hover {
+  text-decoration: none;
+  filter: brightness(1.04);
+}
+
+.cmp-stage {
+  height: min(64vh, 720px);
+  min-height: 360px;
+}
+
+.cmp-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.cmp-handle {
+  z-index: 6;
+}
+
+.cmp-handle:focus-visible {
+  outline: 2px solid var(--holo);
+  outline-offset: 4px;
+}
+
+/* ---------- Metrics table ---------- */
+.cmp-scroll {
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+
+.cmp-table th,
+.cmp-table td {
+  white-space: nowrap;
+}
+
+.cmp-table th.num a {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.cmp-ref {
+  display: block;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.cmp-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.cmp-metric .lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--text-2);
+}
+
+.cmp-better {
+  display: block;
+  margin-left: 24px;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+
+.cmp-table td.num {
+  vertical-align: middle;
+}
+
+.cmp-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-weight: 600;
+}
+
+.cmp-best .cmp-val {
+  background: var(--ok-soft);
+  color: var(--ok-text);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 28%, transparent);
+}
+
+.cmp-val .lucide {
+  width: 14px;
+  height: 14px;
+}
+
+.cmp-delta {
+  display: block;
+  margin-top: 2px;
+  padding-right: 10px;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+}
+
+.cmp-delta.better {
+  color: var(--ok-text);
+}
+
+.cmp-delta.worse {
+  color: var(--err-text);
+}
+
+@media (max-width: 1000px) {
+  .cmp-controls > .spacer {
+    display: none;
+  }
+
+  .cmp-legend {
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .cmp-grid {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  /* phones: landscape-ish panes, so the whole room fits the 3D camera's framing (a tall pane crops it sideways) */
+  .cmp-view {
+    height: clamp(260px, 78vw, 420px);
+    min-height: 0;
+  }
+
+  .cmp-stage {
+    height: clamp(280px, 84vw, 460px);
+    min-height: 0;
+  }
+
+  /* the table scrolls inside .scroll-x; metric names wrap so two options fit on a phone */
+  table.t.cmp-table {
+    display: table;
+    overflow: visible;
+  }
+
+  table.t.cmp-table th,
+  table.t.cmp-table td {
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  .cmp-table td:first-child {
+    min-width: 112px;
+    white-space: normal;
+  }
+
+  .cmp-val .lucide,
+  .cmp-better {
+    display: none;
+  }
+
+  .cmp-table th.num {
+    white-space: normal;
+  }
+
+  .cmp-metric {
+    align-items: flex-start;
+  }
+
+  .cmp-metric .lucide {
+    margin-top: 2px;
+  }
+
+  .cmp-val {
+    padding: 3px 8px;
+  }
+}

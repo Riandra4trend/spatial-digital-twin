@@ -1,0 +1,6 @@
+/* Global stylesheet entry (imported once in main.tsx). Page-specific CSS lives next to its page. */
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";
+@import "./utilities.css";

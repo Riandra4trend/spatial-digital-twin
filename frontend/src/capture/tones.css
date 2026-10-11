@@ -1,0 +1,50 @@
+/* Colour tones of the capture methods (capture hub cards, the overview's start cards). */
+
+.cap-tone-sunset {
+  --tone-grad: var(--grad-sunset);
+  --tone-glow: var(--glow-sunset);
+  --tone-soft: var(--accent-soft);
+  --tone-text: var(--accent-text);
+  --tone-fg: var(--ink);
+}
+
+.cap-tone-amber {
+  --tone-grad: linear-gradient(135deg, #FFD27A 0%, #F5A524 55%, #F2802F 100%);
+  --tone-glow: 0 10px 28px -10px rgba(245, 165, 36, 0.6);
+  --tone-soft: var(--warn-soft);
+  --tone-text: var(--warn-text);
+  --tone-fg: var(--ink);
+}
+
+.cap-tone-rose {
+  --tone-grad: linear-gradient(135deg, #FF9AA8 0%, #FF5E8A 55%, #E0457E 100%);
+  --tone-glow: 0 10px 28px -10px rgba(255, 94, 138, 0.6);
+  --tone-soft: color-mix(in srgb, #FF5E8A 14%, var(--surface-solid));
+  --tone-text: var(--err-text);
+  --tone-fg: var(--ink);
+}
+
+.cap-tone-violet {
+  --tone-grad: linear-gradient(135deg, #A48BFF 0%, #6E54F5 100%);
+  --tone-glow: var(--glow-holo);
+  --tone-soft: var(--holo-soft);
+  --tone-text: var(--holo-text);
+  --tone-fg: #FFFFFF;
+}
+
+.cap-tone-holo {
+  --tone-grad: var(--grad-holo-btn);
+  --tone-glow: var(--glow-holo);
+  --tone-soft: var(--holo-soft);
+  --tone-text: var(--holo-text);
+  --tone-fg: #FFFFFF;
+}
+
+.cap-tone-mint {
+  --tone-grad: linear-gradient(135deg, #22B796 0%, #0E8A74 60%, #2F78D4 100%);
+  --tone-glow: 0 10px 28px -10px rgba(14, 154, 128, 0.55);
+  --tone-soft: var(--ok-soft);
+  --tone-text: var(--ok-text);
+  --tone-fg: #FFFFFF;
+}
+

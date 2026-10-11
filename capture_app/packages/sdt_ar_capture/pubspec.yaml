@@ -1,0 +1,28 @@
+name: sdt_ar_capture
+description: >-
+  ARKit / ARCore walkthrough recorder for the Spatial Digital Twin capture app. Writes video.mp4,
+  frames.jsonl (camera-to-world poses + intrinsics per encoded frame) and depth PNGs as described in
+  docs/CAPTURE_BUNDLE.md, and streams tracking telemetry for live capture guidance.
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.12.0
+  flutter: '>=3.44.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.spatialtwin.sdt_ar_capture
+        pluginClass: SdtArCapturePlugin
+      ios:
+        pluginClass: SdtArCapturePlugin

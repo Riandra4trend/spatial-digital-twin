@@ -1,0 +1,35 @@
+# Spatial Digital Twin — API + CPU worker (Python 3.11+; developed and tested on 3.14).
+# Every dependency here is permissively licensed (MIT / BSD / Apache-2.0 / HPND / PSF); see docs/LICENSES.md.
+fastapi>=0.142,<1
+uvicorn[standard]>=0.54,<1
+sqlalchemy>=2.1,<3
+psycopg[binary]>=3.3,<4
+pydantic>=2.13,<3
+pydantic-settings>=2.15,<3
+email-validator>=2.3,<3
+python-multipart>=0.0.32
+pyjwt>=2.15,<3
+httpx>=0.28,<1
+boto3>=1.43,<2
+temporalio>=1.34,<2
+
+# geometry, computer vision, reconstruction fallbacks (LiDAR depth, SGBM stereo, TSDF), optimiser
+numpy>=2.3,<3
+scipy>=1.16,<2
+shapely>=2.1,<3
+opencv-python-headless>=4.11
+scikit-image>=0.25
+pillow>=11
+onnxruntime>=1.20  # CPU monocular depth (Depth Anything V2 metric-indoor Small, ONNX); MIT
+ortools>=9.12,<10
+
+# simulation
+simpy>=4.1,<5
+
+# imports / exports
+reportlab>=4.4
+ezdxf>=1.4,<2
+pypdfium2>=4.30
+
+# Gemini (optional at runtime: without SDT_GEMINI_API_KEY the deterministic fallbacks are used)
+google-genai>=1.30

@@ -1,0 +1,19 @@
+# TLS termination with automatic Let's Encrypt certificates (docker compose --profile tls up -d).
+{$SDT_DOMAIN} {
+	encode zstd gzip
+	# Upload chunks are 8 MiB; leave headroom.
+	request_body {
+		max_size 64MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	# WebSockets (live layer) are proxied transparently.
+	reverse_proxy api:8000 {
+		transport http {
+			read_timeout 10m
+			write_timeout 10m
+		}
+	}
+}
